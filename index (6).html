@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio Saya | CASKINI</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <style>
+        /* =========================
+           GLOBAL
+        ========================== */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f8f9fa;
+            transition: 0.3s;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            background: linear-gradient(90deg, #0d1b4c, #172f7a);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 10px;
+        }
+
+        .nav-link:hover {
+            color: #ffc107 !important;
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(8, 24, 70, 0.88),
+                    rgba(20, 47, 120, 0.88)
+                ),
+                radial-gradient(
+                    circle at top right,
+                    #ffc107,
+                    transparent 35%
+                );
+
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: #ffc107;
+        }
+
+        .hero-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .hero-img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* =========================
+           SECTION TITLE
+        ========================== */
+
+        .section-title {
+            font-weight: 800;
+            color: #172f7a;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: #6c757d;
+            margin-bottom: 40px;
+        }
+
+        /* =========================
+           CARDS
+        ========================== */
+
+        .info-card {
+            border: none;
+            border-radius: 18px;
+            transition: 0.3s;
+            height: 100%;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .icon-box {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background-color: #172f7a;
+            color: white;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           SKILL
+        ========================== */
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            height: 12px;
+            border-radius: 20px;
+        }
+
+        /* =========================
+           PROJECT
+        ========================== */
+
+        .project-card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .project-img {
+            height: 200px;
+            background: linear-gradient(135deg, #172f7a, #5a189a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 70px;
+        }
+
+        /* =========================
+           CONTACT
+        ========================== */
+
+        .contact-box {
+            background: linear-gradient(135deg, #0d1b4c, #172f7a);
+            color: white;
+            border-radius: 25px;
+            padding: 50px;
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+        }
+
+        .contact-item i {
+            color: #ffc107;
+            font-size: 22px;
+            margin-right: 10px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background-color: #08183f;
+            color: white;
+        }
+
+        /* =========================
+           DARK MODE
+        ========================== */
+
+        body.dark-mode {
+            background-color: #121212;
+            color: #eee;
+        }
+
+        body.dark-mode .bg-light {
+            background-color: #1c1c1c !important;
+        }
+
+        body.dark-mode .card {
+            background-color: #1f1f1f;
+            color: white;
+        }
+
+        body.dark-mode .section-title {
+            color: #ffc107;
+        }
+
+        body.dark-mode .section-subtitle {
+            color: #bbb;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 768px) {
+
+            .hero {
+                text-align: center;
+                padding: 100px 20px 70px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-img {
+                width: 210px;
+                height: 210px;
+                margin-top: 40px;
+            }
+
+            .contact-box {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-code-slash"></i>
+            Portfolio RPL
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Beranda</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#profil">Profil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#sekolah">Sekolah</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#hobi">Hobi</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#project">Project</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#kontak">Kontak</a>
+                </li>
+
+                <li class="nav-item ms-lg-2">
+                    <button
+                        class="btn btn-warning btn-sm mt-2 mt-lg-0"
+                        onclick="darkMode()"
+                    >
+                        <i class="bi bi-moon-stars"></i>
+                        Dark Mode
+                    </button>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO / JUMBOTRON
+========================== -->
+
+<section id="home" class="hero">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <p class="fw-bold text-warning mb-2">
+                    HALO, SAYA CASKINI👋
+                </p>
+
+                <h1>
+                    Selamat Datang di
+                    <span>Portfolio Saya</span>
+                </h1>
+
+                <p class="hero-text mt-3">
+                    Saya adalah siswa kelas 12 Rekayasa Perangkat Lunak
+                    yang sedang belajar membuat website menggunakan
+                    HTML, CSS, Bootstrap, dan JavaScript.
+                </p>
+
+                <div class="mt-4">
+
+                    <button
+                        class="btn btn-warning btn-lg me-2"
+                        onclick="lihatProfil()"
+                    >
+                        <i class="bi bi-person"></i>
+                        Lihat Profil
+                    </button>
+
+                    <button
+                        class="btn btn-outline-light btn-lg"
+                        onclick="ubahWarna()"
+                    >
+                        <i class="bi bi-palette"></i>
+                        Ubah Warna
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 text-center">
+
+                <!-- Ganti dengan foto kamu -->
+                <img
+                    src="https://via.placeholder.com/300"
+                    alt="Foto Profil"
+                    class="hero-img"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROFIL
+========================== -->
+
+<section id="profil" class="py-5">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <h2 class="section-title">
+                Profil Saya
+            </h2>
+
+            <p class="section-subtitle">
+                Informasi singkat tentang diri saya
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="card info-card p-4">
+
+                    <div class="icon-box">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <h4>Data Diri</h4>
+
+                    <p>
+                        Saya adalah siswa kelas 12 RPL yang tertarik
+                        dengan dunia pemrograman dan teknologi.
+                    </p>
+
+                    <ul class="list-unstyled">
+
+                        <li>
+                            <strong>Nama:</strong>
+                            CASKINI
+                        </li>
+
+                        <li>
+                            <strong>Kelas:</strong>
+                            XII RPL 3
+                        </li>
+
+                        <li>
+                            <strong>Jurusan:</strong>
+                            Rekayasa Perangkat Lunak
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card info-card p-4">
+
+                    <div class="icon-box">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+
+                    <h4>Smk Muhammadiyah Majenang</h4>
+
+                    <p>
+                        Saat ini saya sedang menempuh pendidikan
+                        di SMK Muhammadiyah Majenang.
+                    </p>
+
+                    <p class="mb-0">
+                        Fokus pembelajaran:
+                        <strong>Pemrograman Web</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card info-card p-4">
+
+                    <div class="icon-box">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+
+                    <h4></h4>
+
+                    <p>
+                        Beberapa kegiatan yang saya sukai: 
+                    </p>
+
+                    <ul>
+
+                        <li>memasak</li>
+                        <li>menonton</li>
+                        <li>Gaming</li>
+                        <li>Mendengarkan musik</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SEKOLAH
+========================== -->
+
+<section id="sekolah" class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <h2 class="section-title">
+                Sekolah
+            </h2>
+
+            <p class="section-subtitle">
+                Tempat saya belajar dan berkembang
+            </p>
+
+        </div>
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+
+                <h3 class="fw-bold">
+                    SMK Muhammadiyah Majenang
+                </h3>
+
+                <p class="mt-3">
+                    Saya belajar di jurusan Rekayasa Perangkat Lunak
+                    dan mempelajari berbagai teknologi dalam
+                    pengembangan website.
+                </p>
+
+                <p>
+                    Salah satu materi yang sedang saya pelajari adalah
+                    <strong>Bootstrap 5 dan JavaScript</strong>.
+                </p>
+
+                <div class="alert alert-primary">
+                    <i class="bi bi-lightbulb-fill"></i>
+                    Belajar coding hari ini, membangun masa depan esok hari.
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card border-0 shadow p-4">
+
+                    <h5 class="fw-bold mb-4">
+                        <i class="bi bi-laptop"></i>
+                        Kemampuan yang Dipelajari
+                    </h5>
+
+                    <div class="skill-item">
+
+                        <div class="d-flex justify-content-between">
+                            <span>HTML</span>
+                            <span>90%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar bg-danger"
+                                style="width: 90%"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-item">
+
+                        <div class="d-flex justify-content-between">
+                            <span>CSS</span>
+                            <span>80%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar bg-primary"
+                                style="width: 80%"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-item">
+
+                        <div class="d-flex justify-content-between">
+                            <span>Bootstrap</span>
+                            <span>75%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar bg-info"
+                                style="width: 75%"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-item">
+
+                        <div class="d-flex justify-content-between">
+                            <span>JavaScript</span>
+                            <span>70%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar bg-warning"
+                                style="width: 70%"
+                            ></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HOBI
+========================== -->
+
+<section id="hobi" class="py-5">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <h2 class="section-title">
+                Hobi & Aktivitas
+            </h2>
+
+            <p class="section-subtitle">
+                Hal-hal yang saya sukai
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3 col-6">
+
+                <div class="card info-card text-center p-4">
+
+                    <div class="icon-box mx-auto">
+                        <i class="bi bi-code-square"></i>
+                    </div>
+
+                    <h5>Ngoding</h5>
+
+                    <p>
+                        Membuat website dan mencoba kode baru.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3 col-6">
+
+                <div class="card info-card text-center p-4">
+
+                    <div class="icon-box mx-auto">
+                        <i class="bi bi-controller"></i>
+                    </div>
+
+                    <h5>Gaming</h5>
+
+                    <p>
+                        Bermain game di waktu luang.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3 col-6">
+
+                <div class="card info-card text-center p-4">
+
+                    <div class="icon-box mx-auto">
+                        <i class="bi bi-palette"></i>
+                    </div>
+
+                    <h5>Desain</h5>
+
+                    <p>
+                        Membuat desain sederhana dan kreatif.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3 col-6">
+
+                <div class="card info-card text-center p-4">
+
+                    <div class="icon-box mx-auto">
+                        <i class="bi bi-music-note-beamed"></i>
+                    </div>
+
+                    <h5>Musik</h5>
+
+                    <p>
+                        Mendengarkan musik untuk bersantai.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROJECT
+========================== -->
+
+<section id="project" class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <h2 class="section-title">
+                Project Saya
+            </h2>
+
+            <p class="section-subtitle">
+                Beberapa project yang pernah saya buat
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+
+            <div class="col-md-4">
+
+                <div class="card project-card">
+
+                    <div class="project-img">
+                        <i class="bi bi-globe"></i>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold">
+                            Website Portfolio
+                        </h5>
+
+                        <p>
+                            Website portfolio sederhana menggunakan
+                            HTML, CSS, Bootstrap dan JavaScript.
+                        </p>
+
+                        <span class="badge bg-primary">
+                            Bootstrap
+                        </span>
+
+                        <span class="badge bg-warning text-dark">
+                            JavaScript
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card project-card">
+
+                    <div class="project-img">
+                        <i class="bi bi-shop"></i>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold">
+                            Website Toko
+                        </h5>
+
+                        <p>
+                            Konsep website toko sederhana dengan
+                            tampilan responsif.
+                        </p>
+
+                        <span class="badge bg-success">
+                            HTML
+                        </span>
+
+                        <span class="badge bg-primary">
+                            CSS
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card project-card">
+
+                    <div class="project-img">
+                        <i class="bi bi-calculator"></i>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold">
+                            Kalkulator
+                        </h5>
+
+                        <p>
+                            Project kalkulator sederhana menggunakan
+                            JavaScript.
+                        </p>
+
+                        <span class="badge bg-warning text-dark">
+                            JavaScript
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     KONTAK
+========================== -->
+
+<section id="kontak" class="py-5">
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-6">
+
+                    <h2 class="fw-bold">
+                        Hubungi Saya
+                    </h2>
+
+                    <p>
+                        Jika ingin menghubungi saya, silakan
+                        gunakan informasi berikut.
+                    </p>
+
+                    <div class="contact-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        emailkamu@gmail.com
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-whatsapp"></i>
+                        08xxxxxxxxxx
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        Majenang, Cilacap
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="card p-4">
+
+                        <h5 class="fw-bold text-dark">
+                            Kirim Pesan
+                        </h5>
+
+                        <form onsubmit="kirimPesan(event)">
+
+                            <div class="mb-3">
+
+                                <label class="form-label text-dark">
+                                    Nama
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nama"
+                                    class="form-control"
+                                    placeholder="Masukkan nama"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="mb-3">
+
+                                <label class="form-label text-dark">
+                                    Pesan
+                                </label>
+
+                                <textarea
+                                    id="pesan"
+                                    class="form-control"
+                                    rows="4"
+                                    placeholder="Tulis pesan..."
+                                    required
+                                ></textarea>
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary w-100"
+                            >
+                                <i class="bi bi-send"></i>
+                                Kirim Pesan
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================== -->
+
+<footer class="py-4">
+
+    <div class="container text-center">
+
+        <p class="mb-1">
+            © 2026 Portfolio Siswa RPL
+        </p>
+
+        <small>
+            Dibuat menggunakan HTML, Bootstrap 5 & JavaScript
+        </small>
+
+    </div>
+
+</footer>
+
+
+<!-- Bootstrap JavaScript -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<script>
+
+    // =========================
+    // BUTTON LIHAT PROFIL
+    // =========================
+
+    function lihatProfil() {
+
+        alert(
+            "Selamat datang di halaman profil saya! " +
+            "Saya adalah siswa kelas 12 RPL yang sedang belajar Pemrograman Web."
+        );
+
+    }
+
+
+    // =========================
+    // UBAH WARNA HALAMAN
+    // =========================
+
+    function ubahWarna() {
+
+        const warna = [
+            "#f8f9fa",
+            "#fff8e1",
+            "#e8f5e9",
+            "#e3f2fd",
+            "#f3e5f5"
+        ];
+
+        const warnaRandom =
+            warna[Math.floor(Math.random() * warna.length)];
+
+        document.body.style.backgroundColor = warnaRandom;
+
+    }
+
+
+    // =========================
+    // DARK MODE
+    // =========================
+
+    function darkMode() {
+
+        document.body.classList.toggle("dark-mode");
+
+    }
+
+
+    // =========================
+    // FORM KONTAK
+    // =========================
+
+    function kirimPesan(event) {
+
+        event.preventDefault();
+
+        const nama =
+            document.getElementById("nama").value;
+
+        alert(
+            "Terima kasih, " +
+            nama +
+            "! Pesan kamu berhasil dikirim."
+        );
+
+        document.querySelector("form").reset();
+
+    }
+
+</script>
+
+</body>
+</html>
